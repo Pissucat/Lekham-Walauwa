@@ -1,257 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Our History - Lekham Walauwa</title>
-  <style>
-    body {
-      font-family: 'Georgia', serif;
-      margin: 0;
-      background: #f9f9f9;
-      color: #333;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our History - Lekham Walauwa</title>
+<style>
+  :root {
+    --paper: #f4f6f1; --ink: #1d2b28; --forest: #24433b; --saffron: #c9962f;
+    --bark: #6b4f33; --nav: #2c3e50; --line: #d9dfd3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: var(--paper); color: var(--ink); line-height: 1.8; font-size: 1.0625rem; }
+  img { max-width: 100%; display: block; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
 
-    nav {
-      background: #2c3e50;
-      padding: 1rem 0;
-      position: fixed;
-      width: 100%;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
+  /* Navigation */
+  nav { background: var(--nav); position: fixed; inset: 0 0 auto 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+  .nav-container { max-width: 1200px; margin: 0 auto; padding: .6rem 20px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+  .logo img { height: 48px; width: auto; }
+  .logo span { font-size: 1.3rem; font-weight: bold; }
+  .nav-links { display: flex; list-style: none; gap: 6px; margin: 0; padding: 0; }
+  .nav-links a { color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 5px; display: block; }
+  .nav-links a:hover, .nav-links a.active { background: #34495e; }
+  .nav-links a.active { box-shadow: inset 0 -3px 0 var(--saffron); }
+  .menu-btn { display: none; background: none; border: 0; padding: 10px; cursor: pointer; }
+  .menu-btn span { display: block; width: 26px; height: 3px; background: #fff; margin: 5px 0; border-radius: 2px; }
 
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 20px;
-    }
+  /* Hero */
+  .hero { background: var(--forest); color: #f4f6f1; padding: 8.5rem 20px 4rem; }
+  .hero-inner { max-width: 760px; margin: 0 auto; }
+  .hero h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.15; margin: 0 0 1.5rem; font-weight: normal; }
+  .hero p { font-size: clamp(1.05rem, 2vw, 1.2rem); margin: 0 0 1.1rem; color: #dfe7df; }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: white;
-      text-decoration: none;
-    }
+  /* Reading column */
+  main { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 1.9rem); color: var(--forest); line-height: 1.3; margin: 0 0 1.2rem; font-weight: normal; }
+  h2::before { content: ""; display: block; width: 44px; height: 3px; background: var(--saffron); margin-bottom: .9rem; }
+  p { margin: 0 0 1.3rem; }
+  .lead { font-size: 1.2rem; color: var(--bark); }
 
-    .logo img {
-      height: 60px;
-    }
+  /* Your photo */
+  .photo { margin: 0 0 2rem; }
+  .photo img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; }
+  .photo figcaption { font-size: .85rem; color: #5c6b65; margin-top: .5rem; font-style: italic; }
 
-    .logo span {
-      font-size: 24px;
-      font-weight: bold;
-    }
+  /* Details */
+  .spices { list-style: none; padding: 0; margin: 0 0 1.3rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .spices li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .15rem .9rem; font-size: .95rem; }
+  .dates { list-style: none; padding: 0; margin: 0 0 1.5rem; border-left: 2px solid var(--line); }
+  .dates li { position: relative; padding: 0 0 1rem 1.4rem; }
+  .dates li::before { content: ""; position: absolute; left: -7px; top: .65rem; width: 12px; height: 12px; border-radius: 50%; background: var(--saffron); }
+  .dates strong { color: var(--forest); display: block; }
 
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 25px;
-    }
+  /* Closing */
+  .stay { background: var(--forest); color: #f4f6f1; border-radius: 10px; padding: clamp(1.8rem, 5vw, 3rem); margin: 3.5rem 0 4rem; }
+  .stay h2 { color: #fff; }
+  .stay p { color: #dfe7df; }
+  .stay .final { font-size: clamp(1.2rem, 2.6vw, 1.5rem); color: #fff; line-height: 1.5; margin: 1.8rem 0 0; }
+  .stay .final em { color: var(--saffron); font-style: normal; }
 
-    .nav-links a {
-      color: white;
-      text-decoration: none;
-      padding: 10px;
-      border-radius: 5px;
-    }
+  footer { background: var(--nav); color: #fff; text-align: center; padding: 2rem 12px; }
+  footer p { margin: 0; }
 
-    .nav-links a:hover {
-      background: #34495e;
-    }
-
-    .content {
-      padding: 120px 20px 60px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .history-section {
-      display: flex;
-      align-items: flex-start;
-      gap: 30px;
-      margin-bottom: 50px;
-    }
-
-    .history-section.reverse {
-      flex-direction: row-reverse;
-    }
-
-    .history-text {
-      flex: 2;
-    }
-
-    .history-text h2 {
-      font-size: 28px;
-      color: #2c3e50;
-      margin-bottom: 15px;
-    }
-
-    .history-text p {
-      font-size: 17px;
-      line-height: 1.7;
-      margin-bottom: 12px;
-    }
-
-    .history-img {
-      flex: 1;
-    }
-
-    .history-img img {
-      width: 100%;
-      max-width: 350px;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .carousel-container {
-      overflow: hidden;
-      max-width: 1000px;
-      margin: 50px auto 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-
-    .carousel-track {
-      display: flex;
-      transition: transform 1s ease;
-    }
-
-    .carousel-slide {
-      min-width: 100%;
-      height: 300px;
-    }
-
-    .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-
-    footer {
-      background: #2c3e50;
-      color: white;
-      text-align: center;
-      padding: 30px 10px;
-      margin-top: 40px;
-    }
-
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-      }
-
-      .history-section {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .history-section.reverse {
-        flex-direction: column;
-      }
-
-      .carousel-slide {
-        height: 200px;
-      }
-
-      .history-img img {
-        max-width: 100%;
-      }
-    }
-  </style>
+  @media (max-width: 900px) { .nav-links a { padding: 10px 8px; font-size: .95rem; } }
+  @media (max-width: 768px) {
+    .menu-btn { display: block; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--nav); flex-direction: column; gap: 0; padding: .5rem 20px 1rem; box-shadow: 0 8px 14px rgba(0,0,0,.2); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 14px 8px; border-bottom: 1px solid #3d5266; }
+    .logo span { font-size: 1.1rem; }
+    .logo img { height: 40px; }
+    .hero { padding-top: 7rem; }
+    section { padding: 2.5rem 0; }
+  }
+  @media (max-width: 520px) { body { font-size: 1rem; } .photo img { aspect-ratio: 4/3; } }
+  @media (min-width: 1500px) { body { font-size: 1.15rem; } main, .hero-inner { max-width: 820px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav>
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <img src="./images/logo.png" alt="Lekham Walauwa Logo" />
-        <span>Lekham Walauwa</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="our-history.html">Our History</a></li>
-        <li><a href="the-house.html">The House</a></li>
-        <li><a href="cuisine.html">Cuisine</a></li>
-        <li><a href="guest-reviews.html">Reviews</a></li>
-        <li><a href="activities.html">Activities</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
 
-  <!-- Content -->
-  <div class="content">
+<nav>
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Lekham Walauwa Logo" />
+      <span>Lekham Walauwa</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="our-history.html" class="active">Our History</a></li>
+      <li><a href="the-house.html">The House</a></li>
+      <li><a href="cuisine.html">Cuisine</a></li>
+      <li><a href="guest-reviews.html">Reviews</a></li>
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <div class="history-section">
-      <div class="history-text">
-        <h2>The Birth of Lekham Walauwa</h2>
-        <p>Built over 300 years ago during the Kandyan era, Lekham Walauwa was home to a family of noble status, deeply rooted in Sri Lanka’s royal heritage. Its walls carry whispers of ancient traditions and royal tales.</p>
-        <p>The architectural style reflects pure Kandyan identity, with hand-carved beams, terracotta tiles, and thick mud walls that kept the home cool and strong through generations.</p>
-      </div>
-      <div class="history-img">
-        <img src="https://i.imgur.com/RSiVRcW.jpeg" alt="Old photo" />
-      </div>
-    </div>
+<header class="hero">
+  <div class="hero-inner">
+    <h1>The History of Matale: Where Sri Lanka’s Story Was Written Down</h1>
+    <p>Nestled in a lush valley 26 km north of Kandy, Matale is often passed through on the way to Sigiriya and Dambulla. To rush through Matale is to miss one of the most important towns on the island, and a memorable part of your visit.</p>
+    <p>For over 2,000 years Matale has been a crossroads: between the ancient kingdoms of Anuradhapura and Polonnaruwa, between the hill country and the northern plains, and between Buddhism, Hinduism and the spice trade that drew the world to this island.</p>
+  </div>
+</header>
 
-    <div class="history-section reverse">
-      <div class="history-text">
-        <h2>Legacy & Generations</h2>
-        <p>Passed down through generations, the house saw many changes — from royal feasts to humble family life. Yet, it always remained the heart of tradition in the village, welcoming locals and leaders alike.</p>
-        <p>Every corner holds the imprint of a different time, from grain storage chambers to secret hideaways built during colonial unrest.</p>
-      </div>
-      <div class="history-img">
-        <img src="https://i.imgur.com/anIiRzX.jpeg" alt="Family gathering" />
-      </div>
-    </div>
+<main>
 
-    <div class="history-section">
-      <div class="history-text">
-        <h2>Restoration and Renewal</h2>
-        <p>In 2022, the latest restoration brought new life to the walauwa. Painstaking care was taken to preserve its original design while adding touches of modern comfort — like new bathrooms, electricity, and safe guest spaces.</p>
-        <p>It now stands not just as a house, but a living museum where every guest becomes part of the story.</p>
-      </div>
-      <div class="history-img">
-        <img src="https://i.imgur.com/EiyTb8B.jpeg" alt="Modern restoration" />
-      </div>
-    </div>
+  <section>
+    <h2>One of Sri Lanka’s Earliest Settlements</h2>
+    <p>According to the Mahavamsa, Sri Lanka’s great chronicle, Matale was founded by the minister and uncle of King Pandukabhaya, the founder of Anuradhapura.</p>
+    <p>The name itself is thought to come from the Pali word “Mathula”, meaning “uncle”, which makes Matale one of the earliest Sinhalese settlements on the island.</p>
+    <p>Even earlier archaeological finds at Ibbankatuwa, near Dambulla, place settlement in this district as far back as 750 to 400 BCE.</p>
+  </section>
 
-    <!-- Carousel -->
-    <div class="carousel-container">
-      <div class="carousel-track" id="carouselTrack">
-        <div class="carousel-slide"><img src="https://i.imgur.com/Hvtn6sP.jpeg" alt="Exterior view" /></div>
-        <div class="carousel-slide"><img src="https://i.imgur.com/wy80fye.jpeg" alt="Hallway" /></div>
-        <div class="carousel-slide"><img src="https://i.imgur.com/j9kl49y.jpeg" alt="Veranda" /></div>
-        <div class="carousel-slide"><img src="https://i.imgur.com/anIiRzX.jpeg" alt="Garden" /></div>
-      </div>
-    </div>
+  <section id="aluwihare">
+    <figure class="photo">
+      <img src="https://i.imgur.com/vKPmTbx.png" alt="Aluwihare Rock Temple" />
+      <figcaption>Aluwihare Rock Temple</figcaption>
+    </figure>
+    <h2>Where Buddhism Was First Written Down: Aluwihare</h2>
+    <p class="lead">Just 3 km from Lekham Walauwa, in Aluwihare, lies the most significant site in Matale’s history.</p>
+    <p>In the 1st century BCE, during the reign of King Valagamba, Sri Lanka suffered a 12-year famine and South Indian invasions. Fearing that the Buddha’s teachings, preserved only by memory for 400 years, would be lost forever, 500 scholarly monks gathered at Aluwihare Rock Temple.</p>
+    <p>The King committed the entire Pali Canon, the Tripitaka, to writing for the first time on ola (palm) leaves, known as “puskola poth”. That act preserved Theravada Buddhism for the world.</p>
+    <p>The temple, founded in the 3rd century BCE by King Devanampiyatissa, remains an active monastery today with rock caves, Kandyan murals and a reclining Buddha.</p>
+    <p>Tragically, its ancient library was burned by British troops during the Matale Rebellion of 1848. Monks spent generations rewriting the texts by hand. The first of the three “baskets” was only completed in 1982.</p>
+  </section>
 
+  <section>
+    <h2>The Spice Garden of Sri Lanka</h2>
+    <p>Long before tourists came, Matale was known as the “Fruit Bowl” and “Spice Garden” of Sri Lanka. Its fertile hills grew the very spices that attracted Greek, Arab, Malay and, later, Portuguese traders:</p>
+    <ul class="spices">
+      <li>Cinnamon</li><li>Pepper</li><li>Cardamom</li><li>Nutmeg</li><li>Cloves</li><li>Vanilla</li><li>Cocoa</li>
+    </ul>
+    <p>Even today, Matale’s market perfumes several streets with cinnamon bark and dried chillies, and the spice gardens along the Kandy–Dambulla road show how these crops are still grown in mixed home gardens.</p>
+  </section>
+
+  <section>
+    <h2>A Town of Resistance: The Matale Rebellion of 1848</h2>
+    <p class="lead">Matale was also the centre of Sri Lanka’s first people’s uprising against British rule.</p>
+    <p>After the Kandyan Kingdom was ceded to the British in 1815, new taxes were imposed on guns, dogs, carts, shops and paddy, bearing heavily on Kandyan peasants.</p>
+    <ul class="dates">
+      <li><strong>26 July 1848</strong>Gongalegoda Banda is crowned King Sri Wickrama Subha Sarva Siddhi Rajasinghe at Dambulla, with Veera Puran Appu as his Prime Minister.</li>
+      <li><strong>8 August 1848</strong>Puran Appu is executed in Matale.</li>
+    </ul>
+    <p>The rebels besieged Fort MacDowall in Matale and burned tax records. Though suppressed within weeks, the rebellion became a symbol of resistance and a turning point from feudal revolt to popular resistance.</p>
+    <p>Matale was also home to Monarawila Keppetipola, hero of the earlier Uva-Wellassa Rebellion of 1818, whose ancestral walauwa still stands at Hulangamuwa, Matale.</p>
+  </section>
+
+  <section style="border-bottom:0">
+    <h2>Matale Today</h2>
+    <p>Today Matale is a vibrant, multi-ethnic town where Sinhalese, Tamil, Muslim and Burgher communities live side by side.</p>
+    <p>You will see it in the colourful Sri Muthumariamman Kovil in town, the mosques, churches and Buddhist temples, in its lacquerware, in batik from the Aluwihare Heritage Centre, and in its busy market.</p>
+    <p>The district also holds three UNESCO World Heritage Sites, Sigiriya, Dambulla and the Knuckles Conservation Forest, all within easy reach.</p>
+  </section>
+
+  <div class="stay">
+    <h2>Staying in the Heart of It: Lekham Walauwa</h2>
+    <p>Lekham Walauwa sits at the very heart of this story, in Aluwihare, at the foot of the hills where the Tripitaka was written.</p>
+    <p>A nearly 300-year-old ancestral manor, it offers guests what Matale itself offers: peace, heritage and a living connection to Sri Lanka’s past, with birdsong in the garden, home-cooked meals and the Aluwihare Temple just minutes away.</p>
+    <p class="final">When you stay here, you are not just visiting Matale.<br /><em>You are sleeping inside its history.</em></p>
   </div>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2024 Lekham Walauwa. A timeless experience in Sri Lanka.</p>
-  </footer>
+</main>
 
-  <!-- Auto Slide Script -->
-  <script>
-    const track = document.getElementById('carouselTrack');
-    let index = 0;
+<footer>
+  <p>&copy; 2026 Lekham Walauwa. A timeless experience in Sri Lanka.</p>
+</footer>
 
-    function autoSlide() {
-      index++;
-      if (index >= track.children.length) index = 0;
-      track.style.transform = `translateX(-${index * 100}%)`;
-    }
-
-    setInterval(autoSlide, 3500); // change every 3.5 seconds
-  </script>
+<script>
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', e => {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+  });
+</script>
 </body>
 </html>
