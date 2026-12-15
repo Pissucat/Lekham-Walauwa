@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Excursions &amp; Activities - Lekham Walauwa</title>
+<style>
+  :root { --paper:#f4f6f1; --ink:#1d2b28; --forest:#24433b; --saffron:#c9962f; --bark:#6b4f33; --nav:#2c3e50; --line:#d9dfd3; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin:0; font-family: Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.8; font-size:1.0625rem; }
+  img { max-width:100%; display:block; }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--saffron); outline-offset:2px; }
+
+  /* Navigation */
+  nav { background:var(--nav); position:fixed; inset:0 0 auto 0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,.15); }
+  .nav-container { max-width:1200px; margin:0 auto; padding:.6rem 20px; display:flex; justify-content:space-between; align-items:center; }
+  .logo { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
+  .logo img { height:48px; width:auto; }
+  .logo span { font-size:1.3rem; font-weight:bold; }
+  .nav-links { display:flex; list-style:none; gap:6px; margin:0; padding:0; }
+  .nav-links a { color:#fff; text-decoration:none; padding:10px 12px; border-radius:5px; display:block; }
+  .nav-links a:hover, .nav-links a.active { background:#34495e; }
+  .nav-links a.active { box-shadow:inset 0 -3px 0 var(--saffron); }
+  .menu-btn { display:none; background:none; border:0; padding:10px; cursor:pointer; }
+  .menu-btn span { display:block; width:26px; height:3px; background:#fff; margin:5px 0; border-radius:2px; }
+
+  /* Hero */
+  .hero { background:var(--forest); color:#f4f6f1; padding:8.5rem 20px 3.5rem; }
+  .hero-inner { max-width:760px; margin:0 auto; }
+  .hero h1 { font-size:clamp(2rem,5.5vw,3.2rem); line-height:1.15; margin:0 0 1.5rem; font-weight:normal; }
+  .hero p { font-size:clamp(1.05rem,2vw,1.2rem); margin:0 0 1.1rem; color:#dfe7df; }
+  .hero a { color:#fff; text-decoration-color:var(--saffron); text-underline-offset:3px; }
+  .jump { list-style:none; display:flex; flex-wrap:wrap; gap:.5rem; padding:0; margin:1.8rem 0 0; }
+  .jump a { display:block; border:1px solid #5d7d73; border-radius:999px; padding:.15rem .9rem; font-size:.95rem; text-decoration:none; color:#f4f6f1; }
+  .jump a:hover { background:#2f5248; }
+
+  /* Reading column */
+  main { max-width:760px; margin:0 auto; padding:0 20px; }
+  section { padding:3.5rem 0 2.5rem; border-bottom:1px solid var(--line); }
+  h2 { font-size:clamp(1.5rem,3.2vw,1.9rem); color:var(--forest); line-height:1.3; margin:0 0 .6rem; font-weight:normal; }
+  h2::before { content:""; display:block; width:44px; height:3px; background:var(--saffron); margin-bottom:.9rem; }
+  .lead { font-size:1.15rem; color:var(--bark); margin:0 0 1.2rem; }
+  p { margin:0 0 1.1rem; }
+
+  /* Activities */
+  .act { padding:1.5rem 0; border-top:1px solid var(--line); }
+  .act:first-of-type { border-top:0; }
+  .act h3 { font-size:1.25rem; color:var(--forest); font-weight:normal; line-height:1.35; margin:0 0 .2rem; }
+  .meta { font-size:.92rem; color:var(--bark); font-style:italic; margin:0 0 .6rem; }
+  .act p:last-child { margin-bottom:0; }
+  .note { background:#fff; border:1px solid var(--line); border-left:4px solid var(--saffron); border-radius:6px; padding:1rem 1.2rem; margin:0 0 1rem; }
+  .note p { margin:0; }
+  .relax { list-style:none; padding:0; margin:0; }
+  .relax li { padding:.9rem 0; border-top:1px solid var(--line); }
+  .relax li:first-child { border-top:0; }
+  .plans { margin:0; }
+  .plans div { padding:1rem 0; border-top:1px solid var(--line); }
+  .plans div:first-child { border-top:0; }
+  .plans dt { color:var(--forest); font-size:1.15rem; }
+  .plans dd { margin:.2rem 0 0; }
+
+  /* Gallery (hidden until you add photos) */
+  .gallery { max-width:1100px; margin:0 auto; padding:3.5rem 20px 4rem; }
+  .gallery h2 { max-width:760px; margin-left:auto; margin-right:auto; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:1.5rem; }
+  .grid button { padding:0; border:0; background:none; cursor:zoom-in; border-radius:6px; overflow:hidden; }
+  .grid img { width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .3s; }
+  .grid button:hover img { transform:scale(1.04); }
+  .lightbox { position:fixed; inset:0; background:rgba(15,25,22,.92); display:none; align-items:center; justify-content:center; padding:20px; z-index:2000; cursor:zoom-out; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-height:90vh; max-width:100%; border-radius:6px; }
+
+  footer { background:var(--nav); color:#fff; text-align:center; padding:2rem 12px; }
+  footer p { margin:0; }
+
+  @media (max-width:900px) { .nav-links a { padding:10px 8px; font-size:.95rem; } .grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:768px) {
+    .menu-btn { display:block; }
+    .nav-links { display:none; position:absolute; top:100%; left:0; right:0; background:var(--nav); flex-direction:column; gap:0; padding:.5rem 20px 1rem; box-shadow:0 8px 14px rgba(0,0,0,.2); }
+    .nav-links.open { display:flex; }
+    .nav-links a { padding:14px 8px; border-bottom:1px solid #3d5266; }
+    .logo span { font-size:1.1rem; }
+    .logo img { height:40px; }
+    .hero { padding-top:7rem; }
+    section { padding:2.5rem 0 2rem; }
+  }
+  @media (max-width:520px) { body { font-size:1rem; } .grid { gap:8px; } }
+  @media (min-width:1500px) { body { font-size:1.15rem; } main, .hero-inner { max-width:820px; } .gallery { max-width:1250px; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .grid img { transition:none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Lekham Walauwa Logo" />
+      <span>Lekham Walauwa</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="our-history.html">Our History</a></li>
+      <li><a href="the-house.html">The House</a></li>
+      <li><a href="cuisine.html">Cuisine</a></li>
+      <li><a href="guest-reviews.html">Reviews</a></li>
+      <li><a href="activities.html" class="active">Activities</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Excursions &amp; Activities from Lekham Walauwa</h1>
+    <p>Matale is one of the best bases in Sri Lanka. You are in the heart of the Cultural Triangle, but without the crowds of Kandy or Sigiriya. From our doorstep in Aluwihare, you can reach three UNESCO World Heritage Sites, spice gardens, mountains and elephant country, and still be back for tea in the garden.</p>
+    <p>We can arrange a driver, tuk-tuk, bicycles or a local guide for any of these. <a href="contact.html">Just ask us</a> and we will be glad to help.</p>
+    <ul class="jump">
+      <li><a href="#nearby">Nearby</a></li>
+      <li><a href="#half-day">Half-day trips</a></li>
+      <li><a href="#full-day">Full-day trips</a></li>
+      <li><a href="#relax">At the villa</a></li>
+      <li><a href="#itineraries">Itineraries</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section id="nearby">
+    <h2>Right Here in Aluwihare</h2>
+    <p class="lead">5 to 10 minutes away</p>
+
+    <div class="act">
+      <h3>Aluwihare Rock Temple</h3>
+      <p class="meta">Allow 45 min</p>
+      <p>The most important Buddhist site in Matale. This is where the Pali Canon, the Tripitaka, was first written down on palm leaves in the 1st century BCE. Walk through rock caves, see Kandyan murals, a reclining Buddha, and views over the valley. Best in the early morning when monks are chanting.</p>
+    </div>
+    <div class="act">
+      <h3>Birdwatching in Our Garden</h3>
+      <p>You don't need to go anywhere. Lekham Walauwa's garden is a birders' paradise. Grey Hornbills, parakeets, woodpeckers, barbets and peacocks visit frequently. Bring your binoculars and a cup of tea. We can provide a bird list.</p>
+    </div>
+    <div class="act">
+      <h3>Spice &amp; Herbal Gardens, Matale</h3>
+      <p class="meta">Allow 1 hour</p>
+      <p>Just along the Kandy–Dambulla road, visit a working spice garden to see how cinnamon, pepper, cardamom, nutmeg, vanilla and cocoa grow. Learn about Ayurveda and taste herbal teas.</p>
+    </div>
+    <div class="act">
+      <h3>Matale Town Walk</h3>
+      <p>Visit the colourful Sri Muthumariamman Kovil, whose towering, rainbow-coloured Gopuram is one of the most photographed temples in Sri Lanka. Then wander Matale Market for spices, fruits, batik and lacquerware, and see Fort MacDowall, built by the British in 1803.</p>
+    </div>
+  </section>
+
+  <section id="half-day">
+    <h2>Half-Day Trips</h2>
+    <p class="lead">30 to 60 minutes away</p>
+
+    <div class="act">
+      <h3>Nalanda Gedige: The Centre of Sri Lanka</h3>
+      <p class="meta">20 min from the villa + 30 min visit</p>
+      <p>A mysterious 8th–10th century stone temple that blends Hindu and Buddhist architecture. It is said to mark the geographical centre of the island. Quiet, beautiful and rarely crowded.</p>
+    </div>
+    <div class="act">
+      <h3>Riverston &amp; Pitawala Pathana</h3>
+      <p class="meta">1 hour drive</p>
+      <p>Drive up into the Knuckles foothills to Riverston: misty grasslands, a famous viewpoint, and the Pitawala Pathana mini World's End cliff. A stunning drive through tea and pine forest. Perfect for a picnic.</p>
+    </div>
+    <div class="act">
+      <h3>Knuckles Mountain Range: Short Trek</h3>
+      <p>A UNESCO World Heritage Site. Choose an easy 2-hour nature walk or a full-day trek to waterfalls and villages. Home to endemic birds, leopards and spectacular cloud forest. A guide is essential, and we can arrange one.</p>
+    </div>
+    <div class="act">
+      <h3>Village Cycling &amp; Cooking Experience</h3>
+      <p>Cycle through paddy fields and spice gardens around Aluwihare, stop at a village home, and learn to cook a traditional Sri Lankan curry with our team. Includes a catamaran ride on a village tank (lake) if you go towards the Sigiriya side.</p>
+    </div>
+  </section>
+
+  <section id="full-day">
+    <h2>Full-Day Trips: The Cultural Triangle</h2>
+
+    <div class="act">
+      <h3>Sigiriya Lion Rock</h3>
+      <p class="meta">1 hr 15 min away</p>
+      <p>Sri Lanka's most iconic site. Climb the 200 m rock fortress built by King Kashyapa in the 5th century, and see the famous frescoes of the celestial maidens, the Mirror Wall and the Lion's Paws. Start early at 7 am to beat the heat. Pair it with Pidurangala Rock for the best sunset photo of Sigiriya.</p>
+    </div>
+    <div class="act">
+      <h3>Dambulla Cave Temple</h3>
+      <p class="meta">45 min away</p>
+      <p>Sri Lanka's largest cave temple complex, with 5 caves, over 150 Buddha statues and 2,100 sqm of murals. A UNESCO site and a living place of worship for over 2,000 years.</p>
+    </div>
+    <div class="act">
+      <h3>Minneriya / Hurulu Eco Park Safari</h3>
+      <p class="meta">1 hr 30 min away</p>
+      <p>From July to October, hundreds of elephants gather at Minneriya Tank for "The Gathering", one of the greatest wildlife spectacles in Asia. A 3-hour jeep safari, best in the late afternoon.</p>
+    </div>
+    <div class="act">
+      <h3>Kandy</h3>
+      <p class="meta">45 min away</p>
+      <p>Visit the Temple of the Sacred Tooth Relic, stroll Kandy Lake, watch a Kandyan dance show, and visit the Royal Botanical Gardens at Peradeniya. Ideal as a day trip, or on your way to or from Colombo.</p>
+    </div>
+    <div class="act">
+      <h3>Polonnaruwa</h3>
+      <p class="meta">2 hrs away</p>
+      <p>The second ancient capital. Cycle through ruins of palaces, Gal Viharaya's giant Buddha statues, and the Parakrama Samudra tank. Combine with Sigiriya for a full heritage day.</p>
+    </div>
+  </section>
+
+  <section id="relax">
+    <h2>Relax at the Villa</h2>
+    <p class="lead">Not every day needs a trip.</p>
+    <ul class="relax">
+      <li>Morning yoga / meditation in the garden</li>
+      <li>Badminton in the garden</li>
+      <li>Cooking class with Sameera: learn how to prepare a few good Sri Lankan dishes</li>
+      <li>Evening sundowner on the terrace, listening to birdsong</li>
+    </ul>
+  </section>
+
+  <section id="itineraries" style="border-bottom:0">
+    <h2>Suggested Itineraries</h2>
+    <dl class="plans">
+      <div><dt>2-night stay</dt><dd>Day 1: Aluwihare + Spice Garden + Matale Town<br />Day 2: Sigiriya + Dambulla</dd></div>
+      <div><dt>3-night stay</dt><dd>Add Day 3: Riverston / Knuckles + Kandy</dd></div>
+      <div><dt>4-night stay</dt><dd>Add Day 4: Minneriya Safari + Village Cooking</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<!-- Gallery: stays hidden until you add photos in the script below -->
+<div class="gallery" id="gallery" hidden>
+  <h2>Gallery</h2>
+  <div class="grid" id="grid"></div>
+</div>
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt="" /></div>
+
+<footer>
+  <p>&copy; 2026 Lekham Walauwa. A timeless experience in Sri Lanka.</p>
+</footer>
+
+<script>
+  // ADD YOUR PHOTOS HERE: one line per photo, separated by commas.
+  const photos = [
+    // { src: "https://i.imgur.com/xxxxxxx.jpg", alt: "Sigiriya at sunrise" },
+  ];
+
+  const gallery = document.getElementById('gallery');
+  const grid = document.getElementById('grid');
+  const box = document.getElementById('lightbox');
+  const big = box.querySelector('img');
+
+  if (photos.length) {
+    gallery.hidden = false;
+    photos.forEach(p => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Enlarge photo: ' + p.alt);
+      const i = document.createElement('img');
+      i.src = p.src; i.alt = p.alt; i.loading = 'lazy';
+      b.appendChild(i);
+      b.addEventListener('click', () => { big.src = p.src; big.alt = p.alt; box.classList.add('open'); });
+      grid.appendChild(b);
+    });
+  }
+  const close = () => box.classList.remove('open');
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  // Mobile menu
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', e => {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+  });
+</script>
+</body>
+</html>
