@@ -41,6 +41,11 @@
   p { margin:0 0 1.3rem; max-width:64ch; }
   .tag { display:inline-block; vertical-align:middle; margin-left:.5rem; background:var(--forest); color:#fff; font-size:.75rem; letter-spacing:1px; text-transform:uppercase; padding:.1rem .65rem; border-radius:999px; line-height:1.6; }
 
+  /* Amenities list */
+  .amenities { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:0 2.5rem; }
+  .amenities li { position:relative; padding:.7rem 0 .7rem 2rem; border-top:1px solid var(--line); line-height:1.55; }
+  .amenities li::before { content:'✓'; position:absolute; left:.2rem; color:var(--forest); font-weight:bold; }
+
   /* PHOTOS: every picture is shown whole (never cropped) at its own shape.
      The number of columns adapts to how many photos a section has. */
   .photos { column-count:var(--cols,3); column-gap:12px; margin-top:1.4rem; }
@@ -90,6 +95,7 @@
   }
   @media (max-width:600px) {
     body { font-size:1rem; }
+    .amenities { grid-template-columns:1fr; }
     .photos { column-count:2 !important; column-gap:8px; }
     .photos img { margin-bottom:8px; }
     .pet { padding:1.1rem 1rem .2rem; }
@@ -130,6 +136,21 @@
 
 <main>
 
+  <section id="amenities">
+    <h2>What the House Offers</h2>
+    <ul class="amenities">
+      <li>4 rooms</li>
+      <li>3 bathrooms, with hot water</li>
+      <li>Comfortable beds in every room (double, and queen-size in the Heritage Room)</li>
+      <li>Front sitting area</li>
+      <li>The hall</li>
+      <li>Pantry</li>
+      <li>Traditional kitchen with a clay oven and a gas stove</li>
+      <li>Swimming pool</li>
+      <li>Parking</li>
+    </ul>
+  </section>
+
   <section id="sitting-area">
     <h2>The Front Sitting Area</h2>
     <p>The first space you step into at Lekham Walauwa, a place to sit, relax and enjoy a cup of tea.</p>
@@ -144,7 +165,7 @@
     <h2>The Hall</h2>
     <p>The hall connects the different parts of the house, with the character of the old walauwa all around you.</p>
     <div class="photos">
-      <img src="https://i.imgur.com/qFGa0lm.jpeg" alt="The hall" loading="lazy" />
+      <img src="https://i.imgur.com/c0a65DY.jpeg" alt="The hall" loading="lazy" />
       <img src="https://i.imgur.com/45jgWrz.jpeg" alt="The hall" loading="lazy" />
       <img src="https://i.imgur.com/DVQRR3U.jpeg" alt="The hall" loading="lazy" />
     </div>
@@ -156,7 +177,9 @@
     <div class="photos">
       <img src="https://i.imgur.com/amkcRKk.jpeg" alt="The pantry" loading="lazy" />
       <img src="https://i.imgur.com/8Ci1cc9.jpeg" alt="The pantry" loading="lazy" />
-      <img src="https://i.imgur.com/VgSveIW.jpeg" alt="The pantry" loading="lazy" /> 
+      <!-- This photo was an imgur album link (imgur.com/a/3H0PP2V), which cannot show as a picture.
+           Replace PASTE-LINK-HERE with its direct link (starts with https://i.imgur.com/), then remove the comment marks.
+      <img src="PASTE-LINK-HERE" alt="The pantry" loading="lazy" /> -->
       <img src="https://i.imgur.com/6lB3TgD.jpeg" alt="The pantry" loading="lazy" />
       <img src="https://i.imgur.com/OknDCnI.jpeg" alt="The pantry" loading="lazy" />
       <img src="https://i.imgur.com/KScFs4b.jpeg" alt="The pantry" loading="lazy" />
@@ -165,20 +188,10 @@
 
   <section id="kitchen">
     <h2>The Kitchen</h2>
-    <p>Our traditional kitchen, which our guests are welcome to use.</p>
+    <p>Our traditional kitchen, with a clay oven and a gas stove, which our guests are welcome to use.</p>
     <div class="photos">
       <img src="https://i.imgur.com/ZyEKRs9.jpeg" alt="The kitchen" loading="lazy" />
       <img src="https://i.imgur.com/C3v5Qzf.jpeg" alt="The kitchen" loading="lazy" />
-    </div>
-  </section>
-
-  <section id="bathrooms">
-    <h2>The Bathrooms</h2>
-    <p>The house has 3 bathrooms. The External Bedroom, the Middle Room and the Gabada Room each have their own attached bathroom, and the Heritage Room shares the Gabada Room’s. Fresh towels are provided and hot water is available.</p>
-    <div class="photos">
-      <img src="https://i.imgur.com/4NZLQSx.jpeg" alt="External Bedroom bathroom" loading="lazy" />
-      <img src="https://i.imgur.com/4dpDDfd.jpeg" alt="Middle Room bathroom" loading="lazy" />
-      <img src="https://i.imgur.com/kBjRLjc.jpeg" alt="Shared bathroom" loading="lazy" />
     </div>
   </section>
 
@@ -193,20 +206,7 @@
     </div>
   </section>
 
-  <section id="wildlife">
-    <h2>Wildlife in Our Garden</h2>
-    <p>Frogs, birds and other visitors drop by, and every one of these photos was taken right here in our garden.</p>
-    <div class="photos">
-      <img src="https://i.imgur.com/40Lpf9C.jpeg" alt="Frog in the garden" loading="lazy" />
-      <img src="https://i.imgur.com/77sDxMj.jpeg" alt="Wildlife in the garden" loading="lazy" />
-      <img src="https://i.imgur.com/uIRiwf2.jpeg" alt="Wildlife in the garden" loading="lazy" />
-      <img src="https://i.imgur.com/xUC4yET.jpeg" alt="Wildlife in the garden" loading="lazy" />
-      <img src="https://i.imgur.com/dcuk59x.jpeg" alt="Wildlife in the garden" loading="lazy" />
-      <img src="https://i.imgur.com/I9juesj.jpeg" alt="Wildlife in the garden" loading="lazy" />
-    </div>
-  </section>
-
-  <section id="residents" style="border-bottom:0">
+  <section id="residents">
     <h2>Meet the Residents</h2>
     <p>Two members of staff will welcome you to the house.</p>
 
@@ -216,8 +216,6 @@
       <div class="photos">
         <img src="https://i.imgur.com/Q25XAkn.jpeg" alt="Sally Hamu, our Senior Receptionist" loading="lazy" />
         <img src="https://i.imgur.com/Cz4kF56.jpeg" alt="Sally Hamu, our Senior Receptionist" loading="lazy" />
-        <img src="https://i.imgur.com/SFV9ycb.jpeg" alt="Sally Hamu, our Senior Receptionist" loading="lazy" />
-        <img src="https://i.imgur.com/QMUUQB6.jpeg" alt="Sally Hamu, our Senior Receptionist" loading="lazy" />
       </div>
     </div>
 
@@ -227,8 +225,20 @@
       <div class="photos">
         <img src="https://i.imgur.com/1LjJdZj.jpeg" alt="Lassie, our Chief Security Officer" loading="lazy" />
         <img src="https://i.imgur.com/PdQJR8m.jpeg" alt="Lassie, our Chief Security Officer" loading="lazy" />
-        <img src="https://i.imgur.com/S6DmjIw.jpeg" alt="Lassie, our Chief Security Officer" loading="lazy" />
       </div>
+    </div>
+  </section>
+
+  <section id="wildlife" style="border-bottom:0">
+    <h2>Wildlife in Our Garden</h2>
+    <p>Frogs, lizards, monkeys, insects and other visitors drop by, and every one of these photos was taken right here in our garden.</p>
+    <div class="photos">
+      <img src="https://i.imgur.com/40Lpf9C.jpeg" alt="Frog in the garden" loading="lazy" />
+      <img src="https://i.imgur.com/77sDxMj.jpeg" alt="Wildlife in the garden" loading="lazy" />
+      <img src="https://i.imgur.com/uIRiwf2.jpeg" alt="Wildlife in the garden" loading="lazy" />
+      <img src="https://i.imgur.com/xUC4yET.jpeg" alt="Wildlife in the garden" loading="lazy" />
+      <img src="https://i.imgur.com/dcuk59x.jpeg" alt="Wildlife in the garden" loading="lazy" />
+      <img src="https://i.imgur.com/I9juesj.jpeg" alt="Wildlife in the garden" loading="lazy" />
     </div>
   </section>
 
